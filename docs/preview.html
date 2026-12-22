@@ -1,9 +1,36 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LED60 装配预览</title>
-<style>body{margin:0;background:#192531;color:#eef4f8;font:16px system-ui}header{padding:14px 20px}h1{font-size:20px;margin:0 0 6px}a{color:#90e2eb}#scene{height:calc(100dvh - 130px);min-height:340px;display:grid;place-items:center;background:#e9edf1;touch-action:none}img{max-width:100%;max-height:100%;object-fit:contain}canvas{display:block}</style>
-<header><a href="index.html">返回项目介绍</a><h1>LED60 · M3 外壳装配</h1>拖动旋转 · 滚轮缩放 · <a href="LED60-Assembly.glb">下载 GLB</a> <span id="status"></span></header>
-<div id="scene"><img src="Closed.png" alt="透明亚克力盖板与 LED60 控制板装配图"></div>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED60 · 装配预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#1e323d;background:#eef1f4}
+header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:white;border-bottom:1px solid #d6dfe4}
+header strong{font-size:20px}a{color:#126659}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100svh - 60px)}
+section{position:relative;min-height:510px;background:#e7ecef}#scene{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:grab}
+#scene img{max-width:100%;max-height:70vh}canvas{display:block}.bar{position:absolute;left:18px;top:18px;right:18px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}.bar button{pointer-events:auto}
+button{border:1px solid #bacbd4;border-radius:8px;background:#fff;color:#172c37;padding:8px 12px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#15574d;color:white}
+aside{background:white;padding:28px;border-left:1px solid #d6dfe4}h1{font-size:24px;line-height:1.25;margin:0 0 12px}p,dd{color:#516471}dt{font-weight:650}dd{margin:0 0 13px}input{width:100%;accent-color:#15574d}
+@media(max-width:760px){main{grid-template-columns:1fr}section{height:60svh;min-height:380px}aside{border-left:0;padding:20px}}
+</style>
+<header><strong>LED60 · M3 装配</strong><a href="index.html">返回项目介绍</a></header>
+<main>
+<section aria-label="3D 装配模型">
+<div id="scene"><img src="Closed.png" alt="LED60 装配图"></div>
+<div class="bar">
+<button data-mode="assembled" aria-pressed="true">装配</button>
+<button data-mode="inside" aria-pressed="false">看内部</button>
+<button data-mode="exploded" aria-pressed="false">分解</button>
+<button id="reset">复位视角</button>
+</div>
+</section>
+<aside>
+<h1>外壳与滑盖</h1>
+<p id="status" role="status">拖动旋转，滚轮缩放。</p>
+<label for="slide">盖板抽出距离 <output id="amount" for="slide">0 mm</output></label>
+<input id="slide" type="range" min="0" max="66" value="0">
+<dl><dt>外壳</dt><dd>70 × 68 × 27.5 mm</dd><dt>透明盖板</dt><dd>2 mm 亚克力，从 PWM 接口这一侧滑入</dd><dt>PCB 固定</dt><dd>三颗 M3×6 螺钉与热熔螺母</dd></dl>
+<a href="LED60-Assembly.glb" download>下载装配模型 GLB</a>
+</aside>
+</main>
 <script src="three.min.js"></script><script src="model-data.js"></script><script src="viewer.js"></script>
 </html>
-

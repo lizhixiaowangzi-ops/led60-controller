@@ -20,9 +20,9 @@
             return new THREE.BufferAttribute(new Type(bytes.buffer, offset, accessor.count * size), size);
         }
 
-        const assembly = new THREE.Group();
+        const assembly = new THREE.Group(); const parts = new Map();
         for (const mesh of model.meshes) {
-            for (const part of mesh.primitives) {
+            const group = new THREE.Group(); parts.set(mesh.name,group); assembly.add(group); for (const part of mesh.primitives) {
                 const geometry = new THREE.BufferGeometry();
                 geometry.setAttribute('position', attribute(part.attributes.POSITION));
                 if (part.indices !== undefined) geometry.setIndex(attribute(part.indices));
@@ -32,9 +32,9 @@
                 const [r,g,b,a] = data.pbrMetallicRoughness.baseColorFactor;
                 const material = new THREE.MeshStandardMaterial({
                     color: new THREE.Color(r,g,b), opacity: a, transparent: a < 1,
-                    depthWrite: a === 1, side: THREE.DoubleSide, roughness: 0.65
+                    depthWrite: a === 1, side: THREE.DoubleSide, roughness: 0.72, flatShading: true
                 });
-                assembly.add(new THREE.Mesh(geometry, material));
+                const item = new THREE.Mesh(geometry, material); if(mesh.name==="Acrylic"){material.opacity=0.12;item.renderOrder=10;const edges=new THREE.EdgesGeometry(geometry,25);item.add(new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:0x5298ac,transparent:true,opacity:0.65})));} group.add(item);
             }
         }
         const scene = new THREE.Scene();
@@ -77,6 +77,44 @@
             distance = Math.max(0.06, Math.min(0.5, distance * Math.exp(event.deltaY * 0.001)));
             draw();
         }, {passive:false});
+                const cover = parts.get('Acrylic');
+        const housing = parts.get('Housing');
+        const hardware = parts.get('Fasteners');
+        const boards = [...parts.entries()].filter(([name])=>name.startsWith('PCB_')).map(([,part])=>part);
+        const slider = document.querySelector('#slide');
+        const modes = [...document.querySelectorAll('[data-mode]')];
+        let mode = 'assembled';
+
+        function updateAssembly() {
+            const slide = Number(slider.value);
+            const exploded = mode === 'exploded';
+            cover.position.z = slide * 0.001;
+            cover.position.y = exploded ? 0.027 : 0;
+            cover.visible = mode !== 'inside';
+            housing.position.y = exploded ? -0.023 : 0;
+            hardware.position.y = exploded ? 0.016 : 0;
+            for (const board of boards) board.position.y = exploded ? 0.005 : 0;
+            document.querySelector('#amount').value = slide + ' mm';
+            slider.disabled = mode === 'inside';
+            for (const button of modes) button.setAttribute('aria-pressed',button.dataset.mode === mode);
+            draw();
+        }
+        for (const button of modes) button.onclick = () => {
+            mode = button.dataset.mode;
+            slider.value = 0;
+            distance = mode === 'exploded' ? 0.23 : 0.17;
+            updateAssembly();
+        };
+        slider.oninput = () => {
+            if (Number(slider.value) > 27) distance = Math.max(distance,0.24);
+            updateAssembly();
+        };
+        document.querySelector('#reset').onclick = () => {
+            azimuth = 0.65;
+            elevation = 0.85;
+            distance = mode === 'exploded' || Number(slider.value) > 27 ? 0.24 : 0.17;
+            draw();
+        };
         window.addEventListener('resize', resize);
         resize();
     } catch (error) {
@@ -84,3 +122,4 @@
         console.error(error);
     }
 })();
+
