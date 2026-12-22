@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 样式区。桌面并排显示调光和终端，窄屏改成上下排列。 -->
+<title>LED60 · 灯效工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1018;color:#ebeff7;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--mint:#69efd0;--line:#2b3546}
+main{width:min(1170px,94%);margin:24px auto}header,.row,nav,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:0 0 20px}strong{font-size:23px;letter-spacing:2px}strong i{color:var(--mint);font-style:normal}small,p,.muted{color:#9daec6;font-size:13px}
+button,select,input{font:inherit;color:inherit;background:#212b3d;border:1px solid #37435a;border-radius:9px;padding:9px 14px;min-width:0}
+button{cursor:pointer}button:hover{border-color:#83bbcd}button:disabled{opacity:.4;cursor:default}button.on,.go{background:var(--mint);color:#062620;font-weight:650;border-color:transparent}
+#stop{background:#44232c;border-color:#763a49;color:#ffa2ab;margin-left:auto}#link{color:var(--mint)}
+article,.stats{background:#141b27;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.stats{justify-content:space-between;padding:14px 22px}.stats b{display:block;font:600 20px/1.6 Consolas,monospace}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}article{min-width:0}h2{font-size:17px;margin:0 auto 0 0}
+nav{margin:18px 0}nav button{flex:1;white-space:nowrap}canvas{display:block;width:100%;height:76px;background:#090e16;border-radius:11px;margin:8px 0 14px}
+label{display:grid;grid-template-columns:60px 1fr 36px;align-items:center;margin:10px 0;gap:10px}output{font:16px Consolas;text-align:right}
+input[type=range]{width:100%;padding:0;accent-color:var(--mint);cursor:pointer}input[type=color]{height:40px;padding:3px;width:60px}
+pre{background:#090e16;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;height:290px;padding:12px;color:#a5eada;font:13px/1.7 Consolas,monospace}
+.grow{flex:1}.actions{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}form{margin:12px 0}#hint{min-height:20px} [hidden]{display:none!important}
+@media(max-width:850px){.grid{display:block}.stats{gap:8px}.stats b{font-size:16px}article{padding:14px}button{padding:9px}main{margin-top:12px}pre{height:205px}}
+</style>
+<main>
+<!-- 顶栏和状态区。局域网需要输入口令，热点直连时隐藏登录框。 -->
+<header><strong>LED<i>60</i></strong><span>灯效工作台</span><small id="link">连接中</small><button id="stop">■ 全部关闭</button></header>
+<form id="login" class="row" hidden><input class="grow" id="key" type="password" placeholder="串口输出的 LAN key" autocomplete="off"><button class="go">连接局域网</button></form>
+<div class="stats"><div><small>控制器</small><b id="mode">—</b></div><div><small>采样电流</small><b id="ma">—</b></div><div><small>ADC 电压</small><b id="mv">—</b></div><div><small>ARM_OK</small><b id="ok">—</b></div><div><small>故障码</small><b id="fault">—</b></div></div>
+<!-- 左侧编辑草稿，滑块仅更新预览。点击“应用到设备”才发送本组命令。 -->
+<div class="grid"><article>
+<div class="row"><h2>输出调节</h2><small id="target"></small></div>
+<nav id="tabs"><button class="on">CN4 · 幻彩 1</button><button>CN3 · 幻彩 2</button><button>PWM</button></nav>
+<div class="row"><small class="grow">效果预览 · 亮度增强显示</small><input type="color" id="color" value="#00ffd0" title="选择 RGB 颜色"></div>
+<canvas width="900" height="110"></canvas>
+<div id="fx"><div class="row"><select id="effect" class="grow" aria-label="灯效"><option>纯色</option><option>流动彩虹</option><option>追光</option><option>呼吸</option></select><small id="period"></small></div>
+<label id="motion">速度<input type="range" min="1" max="100" id="speed"><output></output></label></div>
+<label style="grid-template-columns:60px 1fr 50px;color:var(--mint)">亮度<input id="brightness" type="range" min="0" max="100" value="100"><output id="percent">100%</output></label>
+<div id="levels"></div>
+<p id="hint"></p>
+<div class="row actions"><button id="sync">读取设置</button><button id="zero">本组归零</button><button class="go grow" id="apply" disabled>应用到设备</button></div>
+<p id="result" role="status">预览不会改变实际输出。亮度上限 32 / 255。</p>
+</article>
+<article>
+<!-- 右侧终端。用浏览器打开本地文件时额外显示 USB 连接和配网表单。 -->
+<div class="row"><h2 id="title">网络调试终端</h2><button id="usb" hidden>连接串口</button><button id="erase">清屏</button></div>
+<pre id="log" role="log"></pre>
+<form class="row" id="terminal"><input class="grow" id="cmd" placeholder="输入 help 查看命令" autocomplete="off" spellcheck="false" aria-label="调试命令"><button class="go">发送</button></form>
+<div class="row"><button id="status">status</button><button id="help">help</button><button id="save">导出日志</button></div>
+<p id="note">网络端显示设备事件和命令结果。解锁 arm、清故障 clear、配网仅限本地串口。5 分钟无有效调光命令将关断。</p>
+<p id="actual"></p>
+<form id="join" hidden><p>连接 2.4 GHz Wi-Fi · 本次开机有效</p>
+<div class="row"><input class="grow" id="ssid" placeholder="网络名称" required maxlength="32" autocomplete="off"><input class="grow" type="password" id="pass" placeholder="Wi-Fi 密码" required minlength="8" maxlength="63" autocomplete="off"><button>加入</button></div></form>
+</article></div>
+</main>
+<script>
+// 入口判断。双击本地 HTML 走 Web Serial，通过 ESP32 地址打开则走 HTTP。
+// $(名称) 是按元素 id 查找控件的简写，例如 $('speed') 代表速度滑块。
+const $=id=>document.getElementById(id), local=location.protocol==='file:';
+// tab 依次为 0、1、2，对应 CN4、CN3、PWM。names 也用作 /status 返回数据的字段名。
+const names=['pix1','pix2','pwm'],labels=['红','绿','蓝','冷白 1','暖白 1','冷白 2','暖白 2'];
+// 每组各存一份未提交的设置。幻彩数组为 [红, 绿, 蓝, 模式, 速度]，PWM 为 [红, 绿, 蓝, 冷1, 暖1, 冷2, 暖2]。
+// state 保存最近的设备快照，last 记录已显示的事件序号，避免轮询时重复打印。
+let drafts=[[0,8,6,2,35],[6,2,8,3,12],[0,0,0,0,0,0,0]],tab=0,state,key='panel',last=0,online=false,port,reader,reading;
+// 共用七个滑块。选择幻彩时只显示前三个，避免把模式、速度当成冷暖白通道。
+const ranges=labels.map((name,i)=>{
+ const l=document.createElement('label');
+ l.innerHTML=name+'<input type="range" min="0" max="32"><output></output>';
+ $('levels').append(l);const input=l.querySelector('input');
+ input.style.accentColor=['#ff7789','#6aedac','#649fff','#b5dfff','#ffbd78'][i<3?i:4-i%2];
+ input.oninput=()=>{drafts[tab][i]=+input.value;refresh()};return input;
+});
+// 每组单独保存百分比。100% 表示保持原值，仍受单通道 32/255 的调试上限约束。
+const brightness=[100,100,100];
+// 返回新数组，保留原始配色。例：RGB [8,4,2] 调到 50% 得到 [4,2,1]。
+// PWM 缩放全部七路，幻彩只缩放 RGB。小数四舍五入，极低亮度会丢失部分颜色。
+function scaled(){
+ return drafts[tab].map((x,i)=>tab===2||i<3?Math.round(x*brightness[tab]/100):x);
+}
+$('brightness').oninput=()=>{brightness[tab]=+$('brightness').value;refresh()};
+// 把草稿同步到当前页的滑块、数值和按钮。这里只改界面，不写串口也不发 HTTP。
+function refresh(){
+ const a=drafts[tab],pwm=tab===2;
+ $('brightness').value=brightness[tab];
+ $('percent').value=brightness[tab]+'%';
+ [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===tab));
+ $('target').textContent=pwm?'CN5 / CN2 / CN1':(state?.count[tab]||30)+' 颗 · WS2815';
+ $('fx').hidden=pwm;
+ $('effect').selectedIndex=pwm?0:a[3];$('motion').hidden=!a[3];
+ $('speed').value=a[4]||50;$('speed').nextElementSibling.value=a[4];
+ $('period').textContent=a[3]?(40/(a[4]+3)).toFixed(2)+' 秒 / 周期':'';
+ ranges.forEach((r,i)=>{r.parentNode.hidden=!pwm&&i>2;r.value=a[i]||0;r.nextElementSibling.value=r.value});
+ $('color').value='#'+a.slice(0,3).map(x=>Math.round(x*255/32).toString(16).padStart(2,'0')).join('');
+ $('hint').textContent=(pwm?'RGB / 冷暖白':a[3]===1?'彩虹峰值':'RGB')+' · 待发送 '+(!pwm&&a[3]===1?Math.max(...scaled().slice(0,3)):scaled().slice(0,pwm?7:3).join(' / '))+' · 上限 32';
+ $('apply').disabled=local?!port:!online||state?.mode!=='READY';
+ $('sync').disabled=!state||!online;
+}
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>{tab=i;refresh()});
+$('effect').onchange=()=>{drafts[tab][3]=$('effect').selectedIndex;refresh()};
+$('speed').oninput=()=>{drafts[tab][4]=+$('speed').value;refresh()};
+// 浏览器颜色每通道为 0–255，按比例换成调试范围 0–32。
+$('color').oninput=()=>{$('color').value.slice(1).match(/../g).forEach((v,i)=>drafts[tab][i]=Math.round(parseInt(v,16)*32/255));refresh()};
+$('zero').onclick=()=>{drafts[tab]=tab===2?Array(7).fill(0):[0,0,0,0,50];refresh()};
+// 设备只返回已缩放的值。读回时以它作为新基准，亮度恢复 100%，避免再乘一次。
+function read(i){brightness[i]=100;drafts[i]=state[names[i]].slice();if(i<2&&!drafts[i][4])drafts[i][4]=50}
+$('sync').onclick=()=>{read(tab);refresh()};
+// 组装 control.h 能解析的命令。纯色使用 pix1 / pix2，动态效果用 fx1 / fx2，末尾为 RGB。
+function command(){
+ const a=scaled();
+ return tab===2?'pwm '+a.join(' '):(a[3]?'fx'+(tab+1)+' '+a[3]+' '+a[4]:names[tab])+' '+a.slice(0,3).join(' ');
+}
+const ctx=document.querySelector('canvas').getContext('2d');
+// 浏览器按帧预览，不消耗设备通信带宽。时间单位为毫秒，算法对应 effects.h 的 pixel()。
+// 预览把 32 映射为屏幕满亮，实际输出仍为 32。预览和灯带各自计时，位置不一定同步。
+function draw(now){
+ ctx.clearRect(0,0,900,110);
+ const a=scaled(),n=tab===2?7:state?.count[tab]||30,phase=now*(a[4]+3)/40000%1;
+ for(let i=0;i<n;i++){
+  // 把一整条灯带归一化为一圈。t 是当前灯珠落后光点的距离，范围为 0 到 1（不含 1）。
+  const t=(phase+1-i/n)%1;
+  let c=a.slice(0,3),g=1;
+  if(tab===2)c=[[32,0,0],[0,32,0],[0,0,32],[23,28,32],[32,20,8],[23,28,32],[32,20,8]][i].map(x=>x*a[i]/32);
+  else if(a[3]===1)c=[0,4,2].map(x=>Math.max(...c)*Math.max(0,Math.min(1,Math.abs((t*6+x)%6-3)-1)));
+  else if(a[3]===2)g=Math.max(0,1-t*4);
+  else if(a[3]===3){let x=1-Math.abs(2*phase-1);g=x*x*(3-2*x)}
+  ctx.fillStyle='rgb('+c.map(x=>Math.round(x*g*255/32)).join(',')+')';
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=17;
+  ctx.beginPath();ctx.arc((i+.5)*900/n,55,Math.min(25,340/n),0,Math.PI*2);ctx.fill();
+ }
+ requestAnimationFrame(draw)
+}
+function log(s){const box=$('log');box.textContent=(box.textContent+s+'\n').slice(-18000);box.scrollTop=box.scrollHeight}
+function result(s){$('result').textContent=s;log(s)}
+// 普通轮询只更新读数，避免覆盖用户正在拖动的滑块。重连或控制器状态变化时重新读取所有组。
+function update(s){
+ const reset=!state||state.epoch!==s.epoch||!online;
+ state=s;online=true;$('link').textContent=s.net+' · '+location.host;
+ for(let id of ['mode','ma','mv','ok','fault'])$(id).textContent=s[id]+({ma:' mA',mv:' mV'}[id]||'');
+ $('actual').textContent='设备设置  ·  CN4 '+s.pix1.join('/')+'   ·   CN3 '+s.pix2.join('/')+'   ·   PWM '+s.pwm.join('/');
+ for(let [id,line] of s.events)if(id>last){log(line);last=id}
+ if(reset){names.forEach((_,i)=>read(i));refresh();$('result').textContent=s.mode==='READY'?'可调光 · 亮度上限 32 / 255':'请先在本地串口解锁，等待 READY。'}
+}
+// 无命令时 GET 读取状态，有命令时 POST 发送纯文本。401 表示需要重新输入本次局域网口令。
+async function api(url,cmd){
+ const headers={'X-LED60':key};
+ if(cmd)headers['Content-Type']='text/plain';
+ const r=await fetch(url,{cache:'no-store',headers,method:cmd?'POST':'GET',body:cmd,signal:AbortSignal.timeout(3500)});
+ if(r.status===401){$('login').hidden=false;throw Error('请输入 LAN 口令')}
+ if(!r.ok)throw Error(r.status===409?'命令或状态不允许':'请求失败 '+r.status);
+ return r;
+}
+// 上一次状态请求未结束时跳过本轮，避免慢网络下堆积请求。
+let busy=false;
+async function poll(verbose=false){
+ if(busy)return;busy=true;
+ try{const s=await(await api('/status')).json();update(s);$('login').hidden=true;
+ if(verbose)log(s.mode+'  '+s.ma+' mA  '+s.mv+' mV  ARM_OK='+s.ok+'  fault='+s.fault+'\n'+$('actual').textContent)}
+ catch(e){online=false;$('link').textContent=$('login').hidden?'连接中断':'等待口令';$('mode').textContent='离线';for(let id of ['ma','mv','ok','fault'])$(id).textContent='—';$('actual').textContent='';refresh();if(verbose)log(e.message)}
+ finally{busy=false}
+}
+$('login').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();$('key').value='';last=0;poll(true)};
+// 所有按钮和终端共用此入口。USB 发送一行文本，网络只能提交受限命令。
+// 网络返回 queued 只表示入队，实际执行结果要看设备事件和设置回读。
+async function send(cmd){
+ if(!cmd)return;
+ const sensitive=/^wifi\s/i.test(cmd);
+ if(sensitive&&!local)return result('配网仅限本地 USB 页面');
+ log('> '+(sensitive?'wifi ***':cmd));
+ try{
+  if(local){
+   if(!port)return result('请先连接 USB 串口');
+   const w=port.writable.getWriter();try{await w.write(new TextEncoder().encode(cmd+'\n'))}finally{w.releaseLock()}
+   return;
+  }
+  if(cmd==='help')return log('status / off / pix1、pix2 R G B / pwm 七个值\nfx1、fx2 模式 速度 R G B\n模式 1 彩虹、2 追光、3 呼吸。速度 1–100。');
+  if(cmd==='status')return poll(true);
+  await api('/command',cmd);result('命令已排队，请核对设备事件。');await poll()
+ }catch(e){result(e.message)}
+}
+$('terminal').onsubmit=e=>{e.preventDefault();let s=$('cmd').value;$('cmd').value='';send(s.startsWith('wifi ')?s:s.trim())};
+$('apply').onclick=()=>send(command());$('stop').onclick=()=>send('off');
+for(let id of ['status','help'])$(id).onclick=()=>send(id);
+$('erase').onclick=()=>$('log').textContent='';
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('log').textContent.replace(/(key|password)=\S+/gi,'$1=***')],{type:'text/plain'}));a.download='LED60.log';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+// 配网命令交给本地串口发送。SSID 长度按 UTF-8 字节计算，中文字符通常占多个字节。
+$('join').onsubmit=e=>{
+ e.preventDefault();const s=$('ssid').value,p=$('pass').value,bytes=x=>new TextEncoder().encode(x).length;
+ if(s.includes('|')||bytes(s)>32||bytes(p)>63)return result('网络名最多 32 字节且不能含 |，密码最多 63 字节');
+ $('pass').value='';send('wifi '+s+'|'+p)
+};
+// 串口每次可能只收到半行，也可能收到多行。保留末尾残片，等下次收齐换行符再解析。
+// status 的字段格式与 src/main.cpp 中 serialCommand() 的输出保持一致。
+async function listen(p){
+ let buffer='';const decoder=new TextDecoder();
+ try{
+  reader=p.readable.getReader();
+  for(;;){const {value,done}=await reader.read();if(done)break;
+   const lines=(buffer+decoder.decode(value,{stream:true})).split(/\r?\n/);buffer=lines.pop().slice(-1024);
+   for(const line of lines){log(line);const m=line.match(/^(OFF|STARTING|READY|RESETTING|FAULT)\b/);if(m)$('mode').textContent=m[1];
+    const v=line.match(/ARM_OK=(\d+) ADC=(\d+)mV I=(\d+)mA fault=(\d+)/);
+    if(v){$('ok').textContent=v[1];$('mv').textContent=v[2]+' mV';$('ma').textContent=v[3]+' mA';$('fault').textContent=v[4]}}
+  }
+ }catch(e){log(e.message)}
+ finally{reader?.releaseLock();reader=null;port=null;try{await p.close()}catch{}$('usb').textContent='连接串口';$('link').textContent='本地预览';$('mode').textContent='离线';refresh()}
+}
+// 浏览器需要用户点击后选串口。断开时先取消读取，让 listen 的 finally 释放端口。
+$('usb').onclick=async()=>{
+ try{
+  if(port){await reader.cancel();await reading;return}
+  const p=await navigator.serial.requestPort();await p.open({baudRate:115200});port=p;
+  $('link').textContent='USB · 115200';$('usb').textContent='断开串口';reading=listen(p);refresh()
+ }catch(e){log(e.message)}
+};
+// 页面启动。先画出本地草稿，网络模式再每秒读取一次设备状态。
+refresh();requestAnimationFrame(draw);
+if(local){
+ $('join').hidden=false;
+ $('link').textContent='本地预览';$('title').textContent='USB 串口';$('usb').hidden=false;$('sync').hidden=true;
+ $('note').textContent='使用 Chrome / Edge，先关闭占用串口的软件。串口日志可能含临时口令，请勿分享。';
+ log('连接 USB 转串口后发送 status 查看状态。\nap 开启热点，或发送 wifi 网络名|密码 加入局域网。\n在浏览器打开串口返回的网址进行无线控制。');
+ if(!navigator.serial){$('usb').disabled=true;log('当前浏览器不支持 Web Serial，请使用桌面 Chrome / Edge。')}
+}else{poll();setInterval(()=>{if($('login').hidden)poll()},1000)}
+</script></html>
