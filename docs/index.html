@@ -1,8 +1,36 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LED60 装配预览</title>
-<style>body{margin:0;background:#192531;color:#eef4f8;font:16px system-ui}header{padding:14px 20px}h1{font-size:20px;margin:0 0 6px}a{color:#90e2eb}#scene{height:calc(100dvh - 105px);min-height:340px;display:grid;place-items:center;background:#e9edf1;touch-action:none}img{max-width:100%;max-height:100%;object-fit:contain}canvas{display:block}</style>
-<header><h1>LED60 · M3 外壳装配</h1>拖动旋转 · 滚轮缩放 · <a href="LED60-Assembly.glb">下载 GLB</a> <span id="status"></span></header>
-<div id="scene"><img src="Closed.png" alt="透明亚克力盖板与 LED60 控制板装配图"></div>
-<script src="three.min.js"></script><script src="model-data.js"></script><script src="viewer.js"></script>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED60 幻彩灯带控制器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#eef4f8;font:16px/1.6 system-ui}
+main{width:min(1100px,92%);margin:auto;padding:32px 0 55px}h1{margin:.35em 0;line-height:1.12;font-size:clamp(36px,6vw,62px)}h2{margin:1.4em 0 .45em}
+p{color:#b4c8d5;max-width:52ch}.hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:32px}
+img{display:block;width:100%;border-radius:16px}a{color:#8fe5d6}.button{display:inline-block;background:#8fe5d6;color:#112b31;font-weight:700;padding:12px 18px;border-radius:9px;text-decoration:none;margin-right:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid div{background:#1b2a39;border:1px solid #354a5c;border-radius:12px;padding:16px}.grid span{display:block;color:#b4c8d5}
+figcaption{color:#b4c8d5;margin-top:5px}figure{margin:0}
+@media(max-width:730px){.hero,.grid{grid-template-columns:1fr}main{padding-top:20px}}
+</style>
+<main>
+<section class="hero">
+<div><small>LED60 · M3 样机</small><h1>幻彩灯带控制器</h1>
+<p>两路 12 V WS2815、七路 PWM 调光。60 mm 四层 PCB 通过 M3 螺丝固定，正面透明亚克力盖板沿导轨滑入。</p>
+<a class="button" href="preview.html">打开交互式 3D 模型</a>
+<a href="https://github.com/lizhixiaowangzi-ops/led60-controller">查看工程仓库</a></div>
+<img src="Closed.png" alt="LED60 与透明亚克力盖板的装配渲染图">
+</section>
+<h2>工程与装配</h2>
+<div class="grid">
+<div><b>电路板</b><span>ESP32-WROVER-E，USB-C PD 供电</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/hardware">原理图、PCB、BOM</a></div>
+<div><b>控制固件</b><span>Wi-Fi 调光和网页串口控制</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/firmware">固件与调试说明</a></div>
+<div><b>可打印外壳</b><span>M3 热熔螺母与 2 mm 亚克力</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/enclosure">STL、DXF 与装配说明</a></div>
+</div>
+<h2>装配视图</h2>
+<div class="grid">
+<figure><img src="images/3D-Top.png" alt="裸板正面"><figcaption>PCB 正面</figcaption></figure>
+<figure><img src="images/Slide.png" alt="盖板沿导轨打开"><figcaption>透明滑盖</figcaption></figure>
+<figure><img src="images/Exploded.png" alt="底壳、PCB 和盖板分解"><figcaption>装配分解</figcaption></figure>
+</div>
+<p>当前为样机设计。文件已检查，实物试装、闭壳温升及无线性能等待验证。</p>
+</main>
 </html>
