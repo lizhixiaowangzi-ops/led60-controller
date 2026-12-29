@@ -13,24 +13,24 @@ figcaption{color:#b4c8d5;margin-top:5px}figure{margin:0}
 </style>
 <main>
 <section class="hero">
-<div><small>LED60 · M3 样机</small><h1>幻彩灯带控制器</h1>
+<div><small>LED60 · V3 外壳</small><h1>幻彩灯带控制器</h1>
 <p>两路 12 V WS2815、七路 PWM 调光。60 mm 四层 PCB 通过 M3 螺丝固定，正面透明亚克力盖板沿导轨滑入。</p>
 <a class="button" href="preview.html">打开交互式 3D 模型</a>
 <a href="https://github.com/lizhixiaowangzi-ops/led60-controller">查看工程仓库</a></div>
-<img src="Closed.png" alt="LED60 与透明亚克力盖板的装配渲染图">
+<img src="images/v3-Assembly.png" alt="LED60 与透明亚克力盖板的装配渲染图">
 </section>
 <h2>工程与装配</h2>
 <div class="grid">
 <div><b>电路板</b><span>ESP32-WROVER-E，USB-C PD 供电</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/hardware">原理图、PCB、BOM</a></div>
 <div><b>控制固件</b><span>Wi-Fi 调光和网页串口控制</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/firmware">固件与调试说明</a></div>
-<div><b>可打印外壳</b><span>M3 热熔螺母与 2 mm 亚克力</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/enclosure">STL、DXF 与装配说明</a></div>
+<div><b>V3 打印件</b><span>独立 SW3 推键与加大 XH 插拔窗口</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/enclosure/v3">STL、DXF 与装配说明</a></div>
 </div>
-<h2>装配视图</h2>
+<p><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/raw/refs/heads/main/enclosure/v3/LED60-FDM-v3.zip">下载 V3 打印包及离线模拟</a> · <a href="legacy.html">旧版装配分解</a></p><h2>装配视图</h2>
 <div class="grid">
 <figure><img src="images/3D-Top.png" alt="裸板正面"><figcaption>PCB 正面</figcaption></figure>
-<figure><img src="images/Slide.png" alt="盖板沿导轨打开"><figcaption>透明滑盖</figcaption></figure>
-<figure><img src="images/Exploded.png" alt="底壳、PCB 和盖板分解"><figcaption>装配分解</figcaption></figure>
+<figure><img src="images/v3-SW3.png" alt="后壁推键"><figcaption>SW3 推键</figcaption></figure>
+<figure><img src="images/v3-Unplug.png" alt="五组线束拔出"><figcaption>XH 插拔模拟</figcaption></figure>
 </div>
-<p>当前为样机设计。文件已检查，实物试装、闭壳温升及无线性能等待验证。</p>
+<p>插头尺寸和线色仅示意，接线请核对 PCB 丝印。文件已检查，实物试装、闭壳温升及无线性能等待验证。</p>
 </main>
 </html>
