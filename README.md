@@ -44,11 +44,11 @@
 
 | 01 · USB-C PD 与 12 V 降压 | 02 · 主控、采样与保护 |
 |---|---|
-| [![01 · USB-C PD 与 12 V 降压](docs/images/01_Power.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/01_Power.png) | [![02 · 主控、采样与保护](docs/images/02_Control.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/02_Control.png) |
+| [![01 · USB-C PD 与 12 V 降压](docs/images/01_Power.png?v=641700c)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/01_Power.png?v=641700c) | [![02 · 主控、采样与保护](docs/images/02_Control.png?v=641700c)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/02_Control.png?v=641700c) |
 
 | 03 · WS2815 与 PWM 输出 | 04 · 3.3 V 与 5 V 辅助电源 |
 |---|---|
-| [![03 · WS2815 与 PWM 输出](docs/images/03_Outputs.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/03_Outputs.png) | [![04 · 3.3 V 与 5 V 辅助电源](docs/images/04_AuxPower.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/04_AuxPower.png) |
+| [![03 · WS2815 与 PWM 输出](docs/images/03_Outputs.png?v=641700c)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/03_Outputs.png?v=641700c) | [![04 · 3.3 V 与 5 V 辅助电源](docs/images/04_AuxPower.png?v=641700c)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/04_AuxPower.png?v=641700c) |
 
 ## 文件入口
 
