@@ -10,13 +10,18 @@ img{display:block;width:100%;border-radius:16px}a{color:#8fe5d6}.button{display:
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid div{background:#1b2a39;border:1px solid #354a5c;border-radius:12px;padding:16px}.grid span{display:block;color:#b4c8d5}
 figcaption{color:#b4c8d5;margin-top:5px}figure{margin:0}
 @media(max-width:730px){.hero,.grid{grid-template-columns:1fr}main{padding-top:20px}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gallery a{text-decoration:none}.gallery a:hover img,.gallery a:focus-visible img{outline:2px solid #8fe5d6}
+.gallery img{background:#fff;border-radius:9px}.gallery figcaption{color:#d9ebee}
+.note{max-width:none;padding-left:14px;border-left:3px solid #8fe5d6}
+@media(max-width:730px){.gallery{grid-template-columns:1fr}}
 </style>
 <main>
 <section class="hero">
 <div><small>LED60 · V3 外壳</small><h1>幻彩灯带控制器</h1>
 <p>两路 12 V WS2815、七路 PWM 调光。60 mm 四层 PCB 通过 M3 螺丝固定，正面透明亚克力盖板沿导轨滑入。</p>
 <a class="button" href="preview.html">打开交互式 3D 模型</a>
-<a href="https://github.com/lizhixiaowangzi-ops/led60-controller">查看工程仓库</a></div>
+<a href="https://github.com/lizhixiaowangzi-ops/led60-controller">查看工程仓库</a><p><a href="#hardware">查看 PCB 与四页原理图 ↓</a></p></div>
 <img src="images/v3-Assembly.png" alt="LED60 与透明亚克力盖板的装配渲染图">
 </section>
 <h2>工程与装配</h2>
@@ -25,9 +30,32 @@ figcaption{color:#b4c8d5;margin-top:5px}figure{margin:0}
 <div><b>控制固件</b><span>Wi-Fi 调光和网页串口控制</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/firmware">固件与调试说明</a></div>
 <div><b>V3 打印件</b><span>独立 SW3 推键与加大 XH 插拔窗口</span><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/tree/main/enclosure/v3">STL、DXF 与装配说明</a></div>
 </div>
-<p><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/raw/refs/heads/main/enclosure/v3/LED60-FDM-v3.zip">下载 V3 打印包及离线模拟</a> · <a href="legacy.html">旧版装配分解</a></p><h2>装配视图</h2>
+<p><a href="https://github.com/lizhixiaowangzi-ops/led60-controller/raw/refs/heads/main/enclosure/v3/LED60-FDM-v3.zip">下载 V3 打印包及离线模拟</a> · <a href="legacy.html">旧版装配分解</a></p>
+<section id="hardware"><h2>硬件图册</h2><p>点击图片打开高清原图，可在浏览器中放大查看。</p>
+<h3>PCB 三维视图</h3>
+<div class="gallery">
+<a href="images/3D-Top.png" target="_blank" rel="noopener"><figure><img src="images/3D-Top.png" loading="lazy" alt="元件面"><figcaption>元件面 ↗</figcaption></figure></a>
+<a href="images/3D-Bottom.png" target="_blank" rel="noopener"><figure><img src="images/3D-Bottom.png" loading="lazy" alt="背面"><figcaption>背面 ↗</figcaption></figure></a>
+</div>
+<h3>PCB 四层布线</h3>
+<div class="gallery">
+<a href="images/L1-Top.png" target="_blank" rel="noopener"><figure><img src="images/L1-Top.png" loading="lazy" alt="L1 · 顶层信号"><figcaption>L1 · 顶层信号 ↗</figcaption></figure></a>
+<a href="images/L2-Signal-Power.png" target="_blank" rel="noopener"><figure><img src="images/L2-Signal-Power.png" loading="lazy" alt="L2 · 信号与电源"><figcaption>L2 · 信号与电源 ↗</figcaption></figure></a>
+<a href="images/L3-GND.png" target="_blank" rel="noopener"><figure><img src="images/L3-GND.png" loading="lazy" alt="L3 · 地平面"><figcaption>L3 · 地平面 ↗</figcaption></figure></a>
+<a href="images/L4-Bottom.png" target="_blank" rel="noopener"><figure><img src="images/L4-Bottom.png" loading="lazy" alt="L4 · 电源与背面走线"><figcaption>L4 · 电源与背面走线 ↗</figcaption></figure></a>
+</div>
+<h3>原理图</h3>
+<p class="note">图纸对应仓库中的 M3 版工程。第 04 页的 C136、C139 标为 100 nF，后续样机设计已改用 10 nF。</p>
+<div class="gallery">
+<a href="images/01_Power.png" target="_blank" rel="noopener"><figure><img src="images/01_Power.png" loading="lazy" alt="01 · USB-C PD 与 12 V 降压"><figcaption>01 · USB-C PD 与 12 V 降压 ↗</figcaption></figure></a>
+<a href="images/02_Control.png" target="_blank" rel="noopener"><figure><img src="images/02_Control.png" loading="lazy" alt="02 · 主控、采样与保护"><figcaption>02 · 主控、采样与保护 ↗</figcaption></figure></a>
+<a href="images/03_Outputs.png" target="_blank" rel="noopener"><figure><img src="images/03_Outputs.png" loading="lazy" alt="03 · WS2815 与 PWM 输出"><figcaption>03 · WS2815 与 PWM 输出 ↗</figcaption></figure></a>
+<a href="images/04_AuxPower.png" target="_blank" rel="noopener"><figure><img src="images/04_AuxPower.png" loading="lazy" alt="04 · 3.3 V 与 5 V 辅助电源"><figcaption>04 · 3.3 V 与 5 V 辅助电源 ↗</figcaption></figure></a>
+</div>
+</section>
+<h2>装配视图</h2>
 <div class="grid">
-<figure><img src="images/3D-Top.png" alt="裸板正面"><figcaption>PCB 正面</figcaption></figure>
+<figure><img src="images/v3-Inside.png" alt="开盖后的内部装配"><figcaption>内部装配</figcaption></figure>
 <figure><img src="images/v3-SW3.png" alt="后壁推键"><figcaption>SW3 推键</figcaption></figure>
 <figure><img src="images/v3-Unplug.png" alt="五组线束拔出"><figcaption>XH 插拔模拟</figcaption></figure>
 </div>

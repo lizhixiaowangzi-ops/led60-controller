@@ -2,7 +2,7 @@
 
 **USB-C PD 供电的双路 WS2815 与七通道 PWM 控制器，附嘉立创 EDA 工程、ESP32 固件和 M3 外壳。**
 
-[项目介绍](https://lizhixiaowangzi-ops.github.io/led60-controller/) · [交互式 3D 装配](https://lizhixiaowangzi-ops.github.io/led60-controller/preview.html) · [原理图](hardware/schematic) · [外壳装配说明](enclosure/v3/打印与装配.txt)
+[项目介绍](https://lizhixiaowangzi-ops.github.io/led60-controller/) · [交互式 3D 装配](https://lizhixiaowangzi-ops.github.io/led60-controller/preview.html) · [PCB 图](#pcb-三维视图) · [原理图](#原理图) · [外壳装配说明](enclosure/v3/打印与装配.txt)
 
 ![M3 外壳和透明亚克力盖板](docs/images/v3-Assembly.png)
 
@@ -17,6 +17,38 @@
 | PCB | 60 × 60 mm，四层，三个 Ø3.2 mm 非金属化安装孔 |
 | 外壳 | 70 × 68 × 27.6 mm，M3 热熔螺母和滑入式 2 mm 透明亚克力 |
 | 调试 | 网页预览和控制、USB 串口，现有固件 2.8 A 软件关断 |
+
+## 硬件图册
+
+点击图片可查看高清原图。四页[矢量原理图](hardware/schematic)可单独下载。
+
+### PCB 三维视图
+
+| 元件面 | 背面 |
+|---|---|
+| [![元件面](docs/images/3D-Top.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/3D-Top.png) | [![背面](docs/images/3D-Bottom.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/3D-Bottom.png) |
+
+### PCB 四层布线
+
+| L1 · 顶层信号 | L2 · 信号与电源 |
+|---|---|
+| [![L1 · 顶层信号](docs/images/L1-Top.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L1-Top.png) | [![L2 · 信号与电源](docs/images/L2-Signal-Power.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L2-Signal-Power.png) |
+
+| L3 · 地平面 | L4 · 电源与背面走线 |
+|---|---|
+| [![L3 · 地平面](docs/images/L3-GND.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L3-GND.png) | [![L4 · 电源与背面走线](docs/images/L4-Bottom.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L4-Bottom.png) |
+
+### 原理图
+
+> 图纸对应仓库中的 M3 版工程。第 04 页的 C136、C139 标为 100 nF，后续样机设计已改用 10 nF。
+
+| 01 · USB-C PD 与 12 V 降压 | 02 · 主控、采样与保护 |
+|---|---|
+| [![01 · USB-C PD 与 12 V 降压](docs/images/01_Power.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/01_Power.png) | [![02 · 主控、采样与保护](docs/images/02_Control.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/02_Control.png) |
+
+| 03 · WS2815 与 PWM 输出 | 04 · 3.3 V 与 5 V 辅助电源 |
+|---|---|
+| [![03 · WS2815 与 PWM 输出](docs/images/03_Outputs.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/03_Outputs.png) | [![04 · 3.3 V 与 5 V 辅助电源](docs/images/04_AuxPower.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/04_AuxPower.png) |
 
 ## 文件入口
 
