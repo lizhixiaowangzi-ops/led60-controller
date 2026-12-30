@@ -28,16 +28,6 @@
 |---|---|
 | [![元件面](docs/images/3D-Top.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/3D-Top.png) | [![背面](docs/images/3D-Bottom.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/3D-Bottom.png) |
 
-### PCB 四层布线
-
-| L1 · 顶层信号 | L2 · 信号与电源 |
-|---|---|
-| [![L1 · 顶层信号](docs/images/L1-Top.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L1-Top.png) | [![L2 · 信号与电源](docs/images/L2-Signal-Power.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L2-Signal-Power.png) |
-
-| L3 · 地平面 | L4 · 电源与背面走线 |
-|---|---|
-| [![L3 · 地平面](docs/images/L3-GND.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L3-GND.png) | [![L4 · 电源与背面走线](docs/images/L4-Bottom.png)](https://lizhixiaowangzi-ops.github.io/led60-controller/images/L4-Bottom.png) |
-
 ### 原理图
 
 > 图纸对应仓库中的 M3 版工程。第 04 页的 C136、C139 标为 100 nF，后续样机设计已改用 10 nF。
